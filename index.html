@@ -1,0 +1,273 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(180deg,#030817,#101e50,#294b91);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: white;
+  opacity: .75;
+  pointer-events: none;
+  animation: float 9s linear forwards;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: auto;
+  padding: 70px 22px 50px;
+}
+
+h1 {
+  font-size: 38px;
+  color: #fff;
+  text-shadow: 0 0 18px #b9d9ff;
+}
+
+h2 {
+  color: #dceaff;
+  font-size: 25px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.glow {
+  font-size: 65px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}
+
+button {
+  border: 1px solid white;
+  border-radius: 30px;
+  padding: 14px 25px;
+  margin: 12px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgba(255,255,255,.3);
+}
+
+.section {
+  display: none;
+  animation: appear 1.2s ease;
+}
+
+#home {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.word {
+  padding: 18px 8px;
+  border: 1px solid #b9d9ff;
+  border-radius: 16px;
+  background: rgba(255,255,255,.08);
+  font-size: 18px;
+}
+
+.letter {
+  background: rgba(255,255,255,.10);
+  padding: 25px;
+  border: 1px solid #b9d9ff;
+  border-radius: 20px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+footer {
+  padding: 30px 10px;
+  color: #dceaff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+<section class="section" id="home">
+  <div class="glow">🤍</div>
+  <p>A little surprise made with love...</p>
+  <h1>For My Love ❤️</h1>
+  <h2>Happy Birthday, My Love!</h2>
+  <p>Tonight is all about you. I have something special for you.</p>
+  <button onclick="show('words')">Open Your Surprise 🤍</button>
+</section>
+
+<section class="section" id="words">
+  <h1>Who You Are 🤍</h1>
+  <p>Four words that remind me of you...</p>
+  <div class="words">
+    <div class="word">❤️ My Happiness</div>
+    <div class="word">🤍 My Strength</div>
+    <div class="word">✨ My World</div>
+    <div class="word">🌙 My Forever</div>
+  </div>
+  <p>You are more special than words can ever explain.</p>
+  <button onclick="show('letter')">A Letter For You 💌</button>
+</section>
+
+<section class="section" id="letter">
+  <div class="glow">💌</div>
+  <h1>To My Love</h1>
+  <div class="letter">
+    Happy Birthday, my love! ❤️
+
+    <br><br>
+
+    You are one of the most beautiful parts of my life.
+    Your smile makes my days brighter, your presence
+    makes my world warmer, and your love makes
+    everything feel special.
+
+    <br><br>
+
+    I may not always find the perfect words to express
+    my feelings, but I hope you always know how much
+    you mean to me.
+
+    <br><br>
+
+    I wish you endless happiness, success, good health
+    and all the beautiful things life can offer.
+
+    <br><br>
+
+    No matter what life brings, I want to keep making
+    memories with you.
+
+    <br><br>
+
+    Happy Birthday once again, my forever person! 🤍
+    
+    <br><br>
+    With all my love,
+    <br>
+    Yours forever ❤️
+  </div>
+  <button onclick="show('final')">One Last Surprise ✨</button>
+</section>
+
+<section class="section" id="final">
+  <div class="glow">🤍</div>
+  <h1>My Forever & Always</h1>
+  <p>
+    In this big world, you are my favourite person.
+    <br>
+    Today, tomorrow and always...
+  </p>
+  <h2>I choose you. Every single day. ❤️</h2>
+  <p>Happy Birthday, My Love! 🎂</p>
+  <button onclick="show('home')">Relive The Surprise ↻</button>
+</section>
+
+</div>
+
+<footer>Made with endless love 🤍</footer>
+
+<script>
+const starBox = document.getElementById("stars");
+
+for(let i=0;i<75;i++){
+  let s=document.createElement("span");
+  s.className="star";
+  s.innerHTML="✦";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.fontSize=(Math.random()*9+5)+"px";
+  s.style.animationDelay=Math.random()*3+"s";
+  starBox.appendChild(s);
+}
+
+function show(id){
+  document.querySelectorAll(".section").forEach(
+    section => section.style.display="none"
+  );
+  document.getElementById(id).style.display="block";
+  window.scrollTo(0,0);
+}
+
+function makeHeart(){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="♡";
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(Math.random()*25+15)+"px";
+  h.style.animationDuration=(Math.random()*5+7)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),12000);
+}
+
+setInterval(makeHeart,700);
+</script>
+
+</body>
+</html>
